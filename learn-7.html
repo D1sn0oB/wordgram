@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>学习 · 初一 · WordGram</title>
+<link rel="stylesheet" href="css/common.css" />
+<link rel="stylesheet" href="css/learn.css" />
+</head>
+<body data-page="learn-7" data-grade="7">
+<header class="topbar">
+  <div class="grade-switcher" id="gradeSwitcher"></div>
+  <div class="grade-dropdown" id="gradeDropdown"></div>
+  <nav class="topnav">
+    <a class="nav-btn" data-page="home-7" href="index-7.html">首页</a>
+    <a class="nav-btn" data-page="learn-7" href="learn-7.html">学习</a>
+    <a class="nav-btn" data-page="words-7" href="words-7.html">词表</a>
+    <a class="nav-btn" data-page="practice-7" href="practice-7.html">复习</a>
+    <a class="nav-btn" data-page="about-7" href="about-7.html">关于</a>
+  </nav>
+  <div class="top-actions">
+    <button class="icon-btn" title="词表" onclick="location.href='words-7.html'">📋</button>
+    <button class="icon-btn" title="生词本" onclick="location.href='practice-7.html'">★</button>
+    <button class="icon-btn" title="关于" onclick="location.href='about-7.html'">ⓘ</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="learn-bar-top">
+    <div class="learn-modes">
+      <button class="learn-mode active" data-mode="order">📖 顺序</button>
+      <button class="learn-mode" data-mode="random">🎲 随机</button>
+      <button class="learn-mode" data-mode="star">⭐ 生词</button>
+    </div>
+    <div class="learn-bar-top" style="display:flex;gap:8px;align-items:center;">
+      <button class="jump-toggle" id="jumpToggle" onclick="event.stopPropagation();">☰ 词表</button>
+      <div class="star-only-switch" id="starOnly">
+        <span class="star-ic">★</span>
+        <span>仅生词 <span id="starCount">0</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="word-jump" style="position:relative;">
+    <div class="jump-panel" id="jumpPanel" style="display:none;top:0;left:120px;right:0;">
+      <div class="jump-list" id="jumpList"></div>
+    </div>
+  </div>
+
+  <div class="learn-stage">
+    <div class="flip-card" id="flipCard">
+      <button class="card-star" id="cardStar" title="收藏到生词本">☆</button>
+      <div class="flip-inner" id="flipInner">
+        <div class="flip-face flip-front">
+          <div class="card-word" id="learnWord">word</div>
+          <div class="card-phonetic" id="learnPhonetic">/wɜːd/</div>
+          <div class="card-pos" id="learnPos">n.</div>
+          <div class="card-hint">点击卡片查看中文释义</div>
+          <button class="speak-btn" onclick="event.stopPropagation(); speak(currentWord().word);">🔊 发音</button>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="card-meaning" id="learnMeaning">单词</div>
+          <div class="card-example" id="learnExample">Example sentence.</div>
+          <div class="card-example-cn" id="learnExampleCn">例句中文。</div>
+          <div class="card-hint">点击卡片返回正面</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="learn-controls">
+    <button class="ctrl-btn" onclick="prevWord()">‹ 上一个</button>
+    <button class="ctrl-btn primary" onclick="nextWord()">下一个 ›</button>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+    <div style="font-size:13px;color:var(--text-dim);">进度</div>
+    <div style="font-size:13px;color:var(--text-dim);" id="learnProgress">0 / 0</div>
+  </div>
+  <div class="learn-bar"><div class="learn-bar-fill" id="learnBarFill"></div></div>
+  <div class="learn-shortcut">快捷键：空格 翻转 · ← → 切换 · S 朗读</div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/data-g7.js"></script>
+<script src="js/common.js"></script>
+<script src="js/learn.js"></script>
+</body>
+</html>

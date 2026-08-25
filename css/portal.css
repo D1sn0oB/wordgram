@@ -1,0 +1,182 @@
+/* WordGram · 总站介绍页（v3：主题色 + 动效） */
+
+.hero { text-align: center; padding: 30px 0 18px; }
+.hero-badge {
+  display: inline-block; padding: 6px 14px;
+  border-radius: 999px; font-size: 12px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border-strong);
+  color: var(--text-dim); margin-bottom: 18px;
+  animation: badgeFloat 3.2s ease-in-out infinite;
+}
+@keyframes badgeFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+.hero-title {
+  font-size: 44px; font-weight: 800;
+  letter-spacing: -1px; line-height: 1.15;
+  margin-bottom: 12px;
+}
+.hero-sub { color: var(--text-dim); font-size: 16px; }
+
+/* 记忆提示条（stay=1 停留总站时显示） */
+.hero-remember-tip {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 16px; padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(220,39,67,0.12);
+  border: 1px solid rgba(220,39,67,0.35);
+  font-size: 14px; color: var(--text-dim);
+}
+.hero-remember-tip a { color: #ff6b81; font-weight: 700; }
+.hero-remember-tip a:hover { text-decoration: underline; }
+
+/* ---- 年级大卡片（作业帮式 · 3D 倾斜 + 交错入场）---- */
+.grade-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 18px; margin: 32px 0 24px;
+}
+.grade-card {
+  position: relative; padding: 32px 22px 26px;
+  border-radius: 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+  display: block; text-align: center;
+  animation: fadeUp 0.6s cubic-bezier(.2,.8,.2,1) both;
+}
+.grade-grid .grade-card:nth-child(1) { animation-delay: 0.10s; }
+.grade-grid .grade-card:nth-child(2) { animation-delay: 0.22s; }
+.grade-grid .grade-card:nth-child(3) { animation-delay: 0.34s; }
+.grade-card .card-glow {
+  position: absolute; top: -50%; right: -30%;
+  width: 240px; height: 240px; border-radius: 50%;
+  opacity: 0.18; filter: blur(40px);
+  transition: all 0.4s;
+  pointer-events: none;
+  animation: glowPulse 4s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.16; }
+  50%      { opacity: 0.28; }
+}
+.grade-card.g7 .card-glow { background: #00c9a7; }
+.grade-card.g8 .card-glow { background: #962fbf; }
+.grade-card.g9 .card-glow { background: #ff5e3a; }
+.grade-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+}
+.grade-card.g7::before { background: linear-gradient(135deg, #00e6a8, #00b2ff); }
+.grade-card.g8::before { background: linear-gradient(135deg, #d62976, #962fbf); }
+.grade-card.g9::before { background: linear-gradient(135deg, #ff8a00, #ff2d55); }
+.grade-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-card); }
+.grade-card:hover .card-glow { opacity: 0.34; transform: scale(1.25); }
+.grade-card:active { transform: scale(0.98); }
+.grade-card .card-icon {
+  font-size: 36px; margin-bottom: 10px; position: relative;
+  transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
+}
+.grade-card:hover .card-icon { transform: scale(1.18) rotate(-6deg); }
+.grade-card .card-name {
+  font-size: 28px; font-weight: 800; letter-spacing: -0.5px;
+  margin-bottom: 4px; position: relative;
+  background-size: 200% auto;
+  animation: gradFlow 6s linear infinite;
+}
+.grade-card.g7 .card-name { background: linear-gradient(135deg, #00e6a8, #00b2ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.grade-card.g8 .card-name { background: linear-gradient(135deg, #d62976, #962fbf); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.grade-card.g9 .card-name { background: linear-gradient(135deg, #ff8a00, #ff2d55); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.grade-card .card-sub { font-size: 12px; color: var(--text-mute); margin-bottom: 18px; position: relative; }
+.grade-card .card-meta {
+  display: inline-flex; align-items: baseline; gap: 6px;
+  padding: 8px 16px; border-radius: 999px;
+  background: rgba(255,255,255,0.05);
+  margin-bottom: 18px; position: relative;
+  transition: all 0.25s;
+}
+.grade-card:hover .card-meta { background: rgba(255,255,255,0.09); transform: translateY(-2px); }
+.grade-card .meta-num { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.grade-card .meta-label { font-size: 12px; color: var(--text-dim); }
+.grade-card .card-cta { font-size: 14px; font-weight: 700; color: var(--text-dim); position: relative; transition: color 0.2s, letter-spacing 0.2s; }
+.grade-card:hover .card-cta { color: var(--text); letter-spacing: 1px; }
+
+/* ---- 功能 4 列（交错入场 + 悬浮）---- */
+.feat-row {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 12px; margin: 20px 0;
+}
+.feat-item {
+  padding: 18px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  transition: all 0.25s cubic-bezier(.2,.8,.2,1);
+  animation: fadeUpSm 0.5s both;
+}
+.feat-row .feat-item:nth-child(1) { animation-delay: 0.30s; }
+.feat-row .feat-item:nth-child(2) { animation-delay: 0.38s; }
+.feat-row .feat-item:nth-child(3) { animation-delay: 0.46s; }
+.feat-row .feat-item:nth-child(4) { animation-delay: 0.54s; }
+.feat-item:hover { background: var(--bg-card-hover); transform: translateY(-4px); border-color: var(--border-strong); }
+.feat-icon { font-size: 26px; margin-bottom: 6px; transition: transform 0.3s cubic-bezier(.34,1.56,.64,1); }
+.feat-item:hover .feat-icon { transform: scale(1.25) rotate(8deg); }
+.feat-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.feat-desc { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+
+/* ---- 数据总览（数字滚动 + 悬浮发光）---- */
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 10px; margin: 24px 0;
+  padding: 20px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.stat { text-align: center; transition: transform 0.25s; }
+.stat:hover { transform: translateY(-3px); }
+.stat-num {
+  font-size: 32px; font-weight: 800;
+  background: var(--grad-ig);
+  background-size: 220% auto;
+  animation: gradFlow 7s linear infinite;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.stat-label { font-size: 12px; color: var(--text-dim); }
+
+/* ---- 页脚 ---- */
+.footer-area {
+  margin-top: 32px; padding: 28px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+}
+.footer-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.footer-desc { font-size: 13px; color: var(--text-dim); margin-bottom: 14px; }
+.footer-emails {
+  display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.footer-email {
+  padding: 8px 16px; border-radius: 999px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  font-size: 13px; color: var(--text-dim);
+  transition: all 0.2s;
+}
+.footer-email:hover { color: var(--text); border-color: var(--border-strong); background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+.footer-copy { font-size: 12px; color: var(--text-mute); padding-top: 14px; border-top: 1px solid var(--border); }
+
+@media (max-width: 720px) {
+  .hero-title { font-size: 30px; }
+  .hero-sub { font-size: 14px; }
+  .grade-grid { grid-template-columns: 1fr; }
+  .feat-row { grid-template-columns: repeat(2, 1fr); }
+  .stats { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+}

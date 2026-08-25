@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>词表 · 初三 · WordGram</title>
+<link rel="stylesheet" href="css/common.css" />
+<link rel="stylesheet" href="css/words.css" />
+</head>
+<body data-page="words-9" data-grade="9">
+<header class="topbar">
+  <div class="grade-switcher" id="gradeSwitcher"></div>
+  <div class="grade-dropdown" id="gradeDropdown"></div>
+  <nav class="topnav">
+    <a class="nav-btn" data-page="home-9" href="index-9.html">首页</a>
+    <a class="nav-btn" data-page="learn-9" href="learn-9.html">学习</a>
+    <a class="nav-btn" data-page="words-9" href="words-9.html">词表</a>
+    <a class="nav-btn" data-page="practice-9" href="practice-9.html">复习</a>
+    <a class="nav-btn" data-page="about-9" href="about-9.html">关于</a>
+  </nav>
+  <div class="top-actions">
+    <button class="icon-btn" title="词表" onclick="location.href='words-9.html'">📋</button>
+    <button class="icon-btn" title="生词本" onclick="location.href='practice-9.html'">★</button>
+    <button class="icon-btn" title="关于" onclick="location.href='about-9.html'">ⓘ</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="words-hero">
+    <div>
+      <h1>📋 初三 · <span class="grad-part">全部单词</span></h1>
+      <div class="wh-sub">九年级核心词汇 · 点击单词查看详情 · 🔊 按钮发音</div>
+    </div>
+    <div class="wh-corner">📙</div>
+  </section>
+
+  <section class="words-stats">
+    <div class="ws-chip">📚 共 <b id="wsTotal">—</b> 词</div>
+    <div class="ws-chip hl">✓ 已学 <b id="wsLearned">0</b> 词</div>
+    <div class="ws-chip">⭐ 生词 <b id="wsStar">0</b> 词</div>
+  </section>
+
+  <section class="words-search">
+    <span class="ws-ic">🔍</span>
+    <input type="text" id="wordsSearch" placeholder="搜索单词 / 中文释义 / 音标..." autocomplete="off" />
+  </section>
+
+  <section class="words-tabs">
+    <button class="words-tab active" data-tab="all">全部</button>
+    <button class="words-tab" data-tab="learned">已学 (<span id="tabLearnedCount">0</span>)</button>
+    <button class="words-tab" data-tab="unlearned">未学 (<span id="tabUnlearnedCount">0</span>)</button>
+    <button class="words-tab" data-tab="star">生词 (<span id="tabStarCount">0</span>)</button>
+  </section>
+
+  <div class="words-grid" id="wordsGrid"></div>
+  <div class="words-empty" id="wordsEmpty">
+    <div class="we-emoji">🔍</div>
+    <div class="we-title">没有找到单词</div>
+    <div class="we-desc">换个关键词，或切换筛选条件试试</div>
+  </div>
+
+  <div class="words-progress-hint">
+    在「学习」页浏览超过 3 秒的单词会自动标记为已学 ✓
+  </div>
+</main>
+
+<!-- 单词详情弹窗 -->
+<div class="modal-mask" id="wordModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeWordModal()">✕</button>
+    <div class="modal-badge" id="modalBadge">未学习</div>
+    <div class="modal-word" id="modalWord">word</div>
+    <div class="modal-phonetic" id="modalPhonetic">/wɜːd/</div>
+    <div><span class="modal-pos" id="modalPos">n.</span></div>
+    <div class="modal-meaning" id="modalMeaning">单词</div>
+    <div class="modal-sec-title">例句</div>
+    <div class="modal-example-block">
+      <div class="modal-example" id="modalExample">Example sentence.</div>
+      <div class="modal-example-cn" id="modalExampleCn">例句中文。</div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn primary" onclick="modalSpeak()">🔊 发音</button>
+      <button class="modal-star-toggle" id="modalStar" onclick="modalToggleStar()">☆</button>
+      <button class="modal-btn danger" id="modalUnlearnBtn" onclick="modalUnlearn()">↺ 标记为未学习</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/data-g9.js"></script>
+<script src="js/common.js"></script>
+<script src="js/words.js"></script>
+</body>
+</html>

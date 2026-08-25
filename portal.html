@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WordGram · 初中英语单词学习</title>
+<link rel="stylesheet" href="css/common.css" />
+<link rel="stylesheet" href="css/portal.css" />
+</head>
+<body data-page="portal">
+
+<header class="topbar">
+  <!-- 左：年级选择器 -->
+  <div class="grade-switcher" id="gradeSwitcher"></div>
+  <div class="grade-dropdown" id="gradeDropdown"></div>
+
+  <!-- 中：导航（总站只有 logo 和切换器） -->
+  <nav class="topnav" style="display:none;">
+    <a class="nav-btn" data-page="portal" href="portal.html">总站</a>
+  </nav>
+
+  <!-- 右：图标按钮 -->
+  <div class="top-actions">
+    <button class="icon-btn" title="关于本站" onclick="toast('本站介绍见下方 ✨')">ⓘ</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- 顶部介绍 Hero -->
+  <section class="hero">
+    <div class="hero-badge">✦ 初中英语单词 · 600 词库</div>
+    <h1 class="hero-title">让初中英语<br/><span class="grad-text">单词变炫彩</span></h1>
+    <p class="hero-sub">分年级词库 · 卡片翻转学习 · 三种复习模式 · 生词本助你攻克难词</p>
+  </section>
+
+  <!-- 年级入口：作业帮式大卡片 -->
+  <section class="grade-grid">
+    <a class="grade-card g7" href="index-7.html">
+      <div class="card-glow"></div>
+      <div class="card-icon">📗</div>
+      <div class="card-name">初一</div>
+      <div class="card-sub">Grade 7 · 七年级</div>
+      <div class="card-meta">
+        <span class="meta-num" id="cnt7">—</span>
+        <span class="meta-label">核心词汇</span>
+      </div>
+      <div class="card-cta">进入学习 →</div>
+    </a>
+    <a class="grade-card g8" href="index-8.html">
+      <div class="card-glow"></div>
+      <div class="card-icon">📘</div>
+      <div class="card-name">初二</div>
+      <div class="card-sub">Grade 8 · 八年级</div>
+      <div class="card-meta">
+        <span class="meta-num" id="cnt8">—</span>
+        <span class="meta-label">核心词汇</span>
+      </div>
+      <div class="card-cta">进入学习 →</div>
+    </a>
+    <a class="grade-card g9" href="index-9.html">
+      <div class="card-glow"></div>
+      <div class="card-icon">📙</div>
+      <div class="card-name">初三</div>
+      <div class="card-sub">Grade 9 · 九年级</div>
+      <div class="card-meta">
+        <span class="meta-num" id="cnt9">—</span>
+        <span class="meta-label">核心词汇</span>
+      </div>
+      <div class="card-cta">进入学习 →</div>
+    </a>
+  </section>
+
+  <!-- 功能介绍 -->
+  <section class="feat-row">
+    <div class="feat-item">
+      <div class="feat-icon">📚</div>
+      <div class="feat-title">沉浸式学习</div>
+      <div class="feat-desc">翻转卡片 · 真人发音 · 例句精读</div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">🎯</div>
+      <div class="feat-title">三种复习</div>
+      <div class="feat-desc">看中文选英文 · 看英文选中文 · 拼写</div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">⭐</div>
+      <div class="feat-title">生词本</div>
+      <div class="feat-desc">收藏难词 · 专项攻克 · 不再遗忘</div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">📋</div>
+      <div class="feat-title">词表总览</div>
+      <div class="feat-desc">全部单词一览 · 快速定位</div>
+    </div>
+  </section>
+
+  <!-- 数据总览 -->
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-num" id="statTotal">—</div>
+      <div class="stat-label">总词数</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">年级</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">复习模式</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6</div>
+      <div class="stat-label">单词字段</div>
+    </div>
+  </section>
+
+  <!-- 底部：联系 -->
+  <section class="footer-area">
+    <div class="footer-title">📮 反馈与联系</div>
+    <p class="footer-desc">使用中遇到任何问题、发现错误或有改进建议，欢迎反馈：</p>
+    <div class="footer-emails">
+      <a class="footer-email" href="mailto:2562729055@qq.com">2562729055@qq.com</a>
+      <a class="footer-email" href="mailto:HD120406NATHAN@gmail.com">HD120406NATHAN@gmail.com</a>
+    </div>
+    <div class="footer-copy">© 2026 WordGram · Made with 💜 for 初中英语学习</div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/data-g7.js"></script>
+<script src="js/data-g8.js"></script>
+<script src="js/data-g9.js"></script>
+<script src="js/common.js"></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>初三 · WordGram</title>
+<link rel="stylesheet" href="css/common.css" />
+<link rel="stylesheet" href="css/grade.css" />
+</head>
+<body data-page="home-9" data-grade="9">
+<header class="topbar">
+  <div class="grade-switcher" id="gradeSwitcher"></div>
+  <div class="grade-dropdown" id="gradeDropdown"></div>
+  <nav class="topnav">
+    <a class="nav-btn" data-page="home-9" href="index-9.html">首页</a>
+    <a class="nav-btn" data-page="learn-9" href="learn-9.html">学习</a>
+    <a class="nav-btn" data-page="words-9" href="words-9.html">词表</a>
+    <a class="nav-btn" data-page="practice-9" href="practice-9.html">复习</a>
+    <a class="nav-btn" data-page="about-9" href="about-9.html">关于</a>
+  </nav>
+  <div class="top-actions">
+    <button class="icon-btn" title="词表" onclick="location.href='words-9.html'">📋</button>
+    <button class="icon-btn" title="生词本" onclick="location.href='practice-9.html'">★</button>
+    <button class="icon-btn" title="关于" onclick="location.href='about-9.html'">ⓘ</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="grade-hero">
+    <div class="gh-corner">📙</div>
+    <h1>初三 · 英语词汇</h1>
+    <div class="gh-sub">冲刺中考，词汇全面掌握 · 人教版九年级核心词汇</div>
+    <div class="gh-stats">
+      <div class="gh-stat"><div class="num" id="totalCount">—</div><div class="lbl">核心词汇</div></div>
+      <div class="gh-stat"><div class="num" id="starCount">0</div><div class="lbl">已收藏生词</div></div>
+      <div class="gh-stat"><div class="num">3</div><div class="lbl">复习模式</div></div>
+    </div>
+  </section>
+
+  <section class="entry-grid">
+    <a class="entry-card" href="learn-9.html">
+      <div class="entry-icon">📚</div>
+      <div class="entry-title">开始学习</div>
+      <div class="entry-desc">翻转卡片 · 真人发音 · 收藏生词 · 顺序/随机/生词模式</div>
+      <div class="entry-cta">进入学习 →</div>
+    </a>
+    <a class="entry-card" href="practice-9.html">
+      <div class="entry-icon">🎯</div>
+      <div class="entry-title">开始复习</div>
+      <div class="entry-desc">三种练习模式 + 生词专项攻克，针对性巩固</div>
+      <div class="entry-cta">去练习 →</div>
+    </a>
+    <a class="entry-card" href="words-9.html">
+      <div class="entry-icon">📋</div>
+      <div class="entry-title">浏览词表</div>
+      <div class="entry-desc">查看本年级全部单词 · 一键发音 · 快速定位</div>
+      <div class="entry-cta">查看词表 →</div>
+    </a>
+    <a class="entry-card" href="about-9.html">
+      <div class="entry-icon">📮</div>
+      <div class="entry-title">关于与反馈</div>
+      <div class="entry-desc">查看网站介绍 · 联系制作者 · 反馈问题</div>
+      <div class="entry-cta">了解更多 →</div>
+    </a>
+  </section>
+
+  <section class="mini-stats">
+    <div class="mini-stat"><div class="num" id="ms-learned">0</div><div class="lbl">已学习</div></div>
+    <div class="mini-stat"><div class="num" id="ms-stars">0</div><div class="lbl">生词数</div></div>
+    <div class="mini-stat"><div class="num" id="ms-mode">焰橙 · 冲刺</div><div class="lbl">主题色</div></div>
+  </section>
+
+  <section class="preview">
+    <div class="preview-head">
+      <div class="preview-title">⭐ 高频词预览</div>
+      <a class="preview-link" href="words-9.html">查看全部 →</a>
+    </div>
+    <div class="preview-list" id="previewList"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/data-g9.js"></script>
+<script src="js/common.js"></script>
+<script src="js/grade.js"></script>
+</body>
+</html>

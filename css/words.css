@@ -1,0 +1,48 @@
+/* WordGram · 词表页样式（words-X 专用）*/
+
+/* 页面标题区 */
+.words-hero {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+  margin-bottom: 18px;
+}
+.words-hero h1 {
+  font-size: 26px; font-weight: 800; letter-spacing: -0.5px;
+}
+.words-hero h1 .grad-part {
+  background: var(--theme);
+  background-size: 200% auto;
+  animation: gradFlow 6s ease-in-out infinite alternate;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.words-hero .wh-sub { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+.words-hero .wh-corner {
+  font-size: 40px;
+  animation: cornerFloat 4s ease-in-out infinite;
+}
+@keyframes cornerFloat {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50%      { transform: translateY(-8px) rotate(4deg); }
+}
+
+/* 空状态 */
+.words-empty {
+  display: none;
+  text-align: center; padding: 60px 20px;
+  color: var(--text-dim);
+}
+.words-empty .we-emoji { font-size: 44px; margin-bottom: 12px; }
+.words-empty .we-title { font-size: 17px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+.words-empty .we-desc { font-size: 13px; color: var(--text-mute); }
+
+/* 学习进度环（可选装饰） */
+.words-progress-hint {
+  margin-top: 18px; text-align: center;
+  font-size: 12px; color: var(--text-mute);
+}
+
+@media (max-width: 720px) {
+  .words-hero h1 { font-size: 21px; }
+  .words-hero .wh-corner { font-size: 30px; }
+}

@@ -1,0 +1,149 @@
+/* WordGram · 复习页样式（practice-X 专用）*/
+
+.mode-select { padding: 4px 0; }
+.mode-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+.mode-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 12px; margin-bottom: 16px;
+}
+.mode-card {
+  position: relative; padding: 20px 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  transition: all 0.3s cubic-bezier(.2,.8,.2,1);
+  text-align: left;
+  display: flex; gap: 14px; align-items: flex-start;
+  overflow: hidden;
+  animation: fadeUp 0.55s cubic-bezier(.2,.8,.2,1) both;
+}
+.mode-grid .mode-card:nth-child(1) { animation-delay: 0.10s; }
+.mode-grid .mode-card:nth-child(2) { animation-delay: 0.20s; }
+.mode-grid .mode-card:nth-child(3) { animation-delay: 0.30s; }
+.mode-grid .mode-card:nth-child(4) { animation-delay: 0.40s; }
+.mode-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: var(--theme);
+  opacity: 0.7;
+  transform: scaleX(0.3); transform-origin: left;
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
+}
+.mode-card:hover::before { transform: scaleX(1); }
+.mode-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+}
+.mode-card:active { transform: translateY(-1px) scale(0.98); }
+.mode-card.disabled { opacity: 0.5; cursor: not-allowed; }
+.mode-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+  background: var(--theme);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
+}
+.mode-card:hover .mode-icon { transform: scale(1.14) rotate(-6deg); }
+.mode-info { flex: 1; min-width: 0; }
+.mode-name { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+.mode-desc { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+.mode-meta { font-size: 11px; color: var(--text-mute); margin-top: 6px; }
+
+/* 通用题卡 */
+.quiz-area, .spell-area, .result-area {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 22px;
+  margin-top: 8px;
+  animation: cardIn 0.35s ease;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 选择题 */
+.quiz-question { text-align: center; font-size: 22px; font-weight: 700; margin-bottom: 8px; word-break: break-word; }
+.quiz-sub { text-align: center; font-size: 14px; color: var(--text-dim); margin-bottom: 22px; }
+.quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.quiz-opt {
+  padding: 16px 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 15px; text-align: left;
+  transition: all 0.2s cubic-bezier(.2,.8,.2,1);
+  word-break: break-word;
+}
+.quiz-opt:hover { background: rgba(255,255,255,0.08); border-color: var(--border-strong); transform: translateY(-2px); }
+.quiz-opt:active { transform: scale(0.97); }
+.quiz-opt.correct { background: rgba(34,197,94,0.15); border-color: #22c55e; color: #4ade80; animation: optCorrect 0.4s cubic-bezier(.34,1.56,.64,1); }
+@keyframes optCorrect {
+  0%  { transform: scale(1); }
+  45% { transform: scale(1.05); }
+  100%{ transform: scale(1); }
+}
+.quiz-opt.wrong { background: rgba(239,68,68,0.15); border-color: #ef4444; color: #f87171; }
+.quiz-opt.disabled { pointer-events: none; opacity: 0.85; }
+.quiz-feedback { text-align: center; margin-top: 18px; font-size: 14px; min-height: 20px; }
+.quiz-feedback.ok { color: #4ade80; }
+.quiz-feedback.no { color: #f87171; }
+.quiz-next { text-align: center; margin-top: 18px; }
+.quiz-score { text-align: center; margin-top: 14px; font-size: 13px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+
+/* 拼写 */
+.spell-question { text-align: center; font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+.spell-phonetic { text-align: center; color: var(--text-dim); margin-bottom: 22px; }
+.spell-input {
+  width: 100%; padding: 16px 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text); font-size: 18px;
+  outline: none; text-align: center;
+  letter-spacing: 1px;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.spell-input:focus { border-color: var(--theme-raw); background: rgba(255,255,255,0.07); box-shadow: 0 0 0 3px var(--theme-soft); }
+.spell-input:disabled { opacity: 0.7; }
+.spell-controls { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }
+.spell-feedback { text-align: center; margin-top: 16px; font-size: 14px; min-height: 20px; }
+.spell-feedback.ok { color: #4ade80; }
+.spell-feedback.no { color: #f87171; }
+.spell-score { text-align: center; margin-top: 12px; font-size: 13px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+
+/* 结果 */
+.result-area { text-align: center; }
+.result-emoji { font-size: 56px; margin-bottom: 12px; }
+.result-title { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+.result-score {
+  font-size: 36px; font-weight: 800;
+  background: var(--theme);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.result-accuracy { font-size: 14px; color: var(--text-dim); margin-bottom: 16px; }
+.result-wrong {
+  font-size: 13px; color: var(--text-dim);
+  text-align: left; margin: 0 auto 20px;
+  max-width: 520px; max-height: 220px; overflow-y: auto;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.result-wrong:empty { display: none; }
+.result-wrong-item { padding: 4px 0; border-bottom: 1px solid var(--border); }
+.result-wrong-item:last-child { border-bottom: none; }
+.result-controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+@media (max-width: 720px) {
+  .mode-grid { grid-template-columns: 1fr; }
+  .quiz-options { grid-template-columns: 1fr; }
+}

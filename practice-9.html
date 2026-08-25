@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>复习 · 初三 · WordGram</title>
+<link rel="stylesheet" href="css/common.css" />
+<link rel="stylesheet" href="css/practice.css" />
+</head>
+<body data-page="practice-9" data-grade="9">
+<header class="topbar">
+  <div class="grade-switcher" id="gradeSwitcher"></div>
+  <div class="grade-dropdown" id="gradeDropdown"></div>
+  <nav class="topnav">
+    <a class="nav-btn" data-page="home-9" href="index-9.html">首页</a>
+    <a class="nav-btn" data-page="learn-9" href="learn-9.html">学习</a>
+    <a class="nav-btn" data-page="words-9" href="words-9.html">词表</a>
+    <a class="nav-btn" data-page="practice-9" href="practice-9.html">复习</a>
+    <a class="nav-btn" data-page="about-9" href="about-9.html">关于</a>
+  </nav>
+  <div class="top-actions">
+    <button class="icon-btn" title="词表" onclick="location.href='words-9.html'">📋</button>
+    <button class="icon-btn" title="生词本" onclick="location.href='practice-9.html'">★</button>
+    <button class="icon-btn" title="关于" onclick="location.href='about-9.html'">ⓘ</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="mode-select" id="modeSelect">
+    <div class="mode-title">初三 · 单词复习</div>
+    <div class="mode-grid">
+      <button class="mode-card" data-mode="cn2en" onclick="startPractice('cn2en')">
+        <div class="mode-icon">🇨🇳</div>
+        <div class="mode-info">
+          <div class="mode-name">看中文选英文</div>
+          <div class="mode-desc">根据中文释义选出对应单词</div>
+        </div>
+      </button>
+      <button class="mode-card" data-mode="en2cn" onclick="startPractice('en2cn')">
+        <div class="mode-icon">🇬🇧</div>
+        <div class="mode-info">
+          <div class="mode-name">看英文选中文</div>
+          <div class="mode-desc">根据单词选出正确中文</div>
+        </div>
+      </button>
+      <button class="mode-card" data-mode="spell" onclick="startPractice('spell')">
+        <div class="mode-icon">⌨️</div>
+        <div class="mode-info">
+          <div class="mode-name">拼写挑战</div>
+          <div class="mode-desc">根据中文释义拼写单词</div>
+        </div>
+      </button>
+      <button class="mode-card" data-mode="star" onclick="startPractice('star')">
+        <div class="mode-icon">⭐</div>
+        <div class="mode-info">
+          <div class="mode-name">生词专项</div>
+          <div class="mode-desc">只复习你收藏的生词</div>
+          <div class="mode-meta">生词本为空</div>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <section class="quiz-area" id="quizArea" style="display:none;">
+    <div class="quiz-question" id="quizQuestion"></div>
+    <div class="quiz-sub" id="quizSub"></div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="quiz-next">
+      <button class="ctrl-btn primary" id="quizNextBtn" onclick="nextQuestion()" style="display:none;">下一题 ›</button>
+    </div>
+    <div class="quiz-score" id="quizScore"></div>
+  </section>
+
+  <section class="spell-area" id="spellArea" style="display:none;">
+    <div class="spell-question" id="spellQuestion"></div>
+    <div class="spell-phonetic" id="spellPhonetic"></div>
+    <input type="text" class="spell-input" id="spellInput" placeholder="输入英文单词后按回车..." autocomplete="off" autocapitalize="off" spellcheck="false" />
+    <div class="spell-controls">
+      <button class="ctrl-btn primary" onclick="submitSpell()">提交</button>
+      <button class="ctrl-btn ghost" onclick="skipSpell()">跳过</button>
+    </div>
+    <div class="spell-feedback" id="spellFeedback"></div>
+    <div class="spell-score" id="spellScore"></div>
+  </section>
+
+  <section class="result-area" id="resultArea" style="display:none;">
+    <div class="result-emoji" id="resultEmoji">🎉</div>
+    <div class="result-title">练习完成！</div>
+    <div class="result-score" id="resultScore">0 / 0</div>
+    <div class="result-accuracy" id="resultAccuracy">正确率 0%</div>
+    <div class="result-wrong" id="resultWrong"></div>
+    <div class="result-controls">
+      <button class="ctrl-btn primary" onclick="startPractice(currentMode)">再来一次</button>
+      <button class="ctrl-btn" onclick="location.href='index-9.html'">返回首页</button>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/data-g9.js"></script>
+<script src="js/common.js"></script>
+<script src="js/practice.js"></script>
+</body>
+</html>
